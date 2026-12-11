@@ -1,0 +1,94 @@
+{
+  "adversarial_global_closure": {
+    "Case_IIa": 315,
+    "Case_Ia": 6927,
+    "Case_Ib": 112
+  },
+  "analytic_newton_certificates": {
+    "case_IIa_branch1": [
+      "4",
+      "1",
+      "3",
+      "0"
+    ],
+    "case_IIa_branch2": [
+      "0",
+      "1",
+      "1",
+      "0"
+    ],
+    "case_IIb_final_s_ge_3": [
+      "25",
+      "9",
+      "1",
+      "0",
+      "20",
+      "7",
+      "1",
+      "0",
+      "6",
+      "2",
+      "0",
+      "0"
+    ],
+    "case_Ib_large_X": [
+      "3",
+      "1"
+    ],
+    "case_Ib_quadratic": [
+      "0",
+      "2",
+      "4",
+      "0",
+      "3",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "lemma_4_3_constant_identity_checks": 2592,
+    "lemma_5_1_deepest_parent": [
+      "0",
+      "0",
+      "2",
+      "1"
+    ]
+  },
+  "arithmetic": "exact int and fractions.Fraction",
+  "ast_hygiene": {
+    "ast_assert_nodes": 0,
+    "ast_div_nodes": 0,
+    "float_literals": 0,
+    "non_stdlib_imports": 0
+  },
+  "exhaustive_global_closure_m_le_6": {
+    "Case_IIa": 366,
+    "Case_Ia": 4569,
+    "Case_Ib": 972
+  },
+  "lemma_4_3_concrete_vertex_graphs": 496,
+  "lemma_5_2_exhaustive": {
+    "max_d": 10,
+    "regular_tree_m_pairs": 32875,
+    "step3_boosts_verified": 215,
+    "trees_tested": 3046
+  },
+  "status": "PASS",
+  "targeted_case_IIb_closure": {
+    "Case_IIb": 2205
+  },
+  "theorem": "Full Kostochka-Pelsmajer-West (KPW) Conjecture: k >= Delta(G) + 1 for all graphs and all orders",
+  "three_path_obstruction_destruction": {
+    "F": "1/2",
+    "j": 20,
+    "lhs": 33,
+    "prefixes": [
+      4,
+      4,
+      1
+    ],
+    "rhs": -2020,
+    "sharp_reciprocal_W_lower": 378279,
+    "sharp_reciprocal_W_upper": 116188
+  }
+}

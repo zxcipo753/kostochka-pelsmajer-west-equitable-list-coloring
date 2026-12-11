@@ -1,0 +1,29 @@
+{
+  "title": "The equitable list coloring conjecture of Kostochka, Pelsmajer and West",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-12",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliation": ""
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliation": ""
+    }
+  ],
+  "description": "<p>For every finite simple graph G of order n and maximum degree at most r, every integer k ≥ r + 1 and every assignment of lists of at least k colors, there is a proper coloring from the lists in which no color occurs more than ⌈n/k⌉ times. This proves the equitable list coloring conjecture of Kostochka, Pelsmajer and West for all degrees and all orders.</p><p>The proof starts from a coloring with one excess vertex. Exchanges at unique neighbors force a matching in the dominator forest of the accessible color classes. Counting edges between accessible classes from both ends gives a weighted inequality in which the contribution of a possible move depends on the weights of its source and target. A decomposition of each regular tree into a prefix and a tail relates the choice of weights to its matching deficiency. A separate estimate at a deepest parent controls the possible exceptional tree.</p>",
+  "keywords": [
+    "equitable list coloring",
+    "equitable choosability",
+    "graph coloring",
+    "maximum degree",
+    "dominator forests",
+    "05C15"
+  ],
+  "language": "eng"
+}
