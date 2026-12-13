@@ -45,7 +45,11 @@ HEADLINES = (
     "small_capacities_theorem",
     "dominator_forest_theorem",
     "prefix_tail_decomposition_theorem",
+    "weighted_partial_cover_bound",
+    "unified_shortfall_closure",
+    "section7_obstructions",
 )
+SPEC_MODULES = ("SpecGates", "SpecGate")
 MAIN_TARGETS = (
     [f"{PACKAGE}.{name}" for name in HEADLINES]
     + [f"{AUDIT}.spec_gate_{name}" for name in HEADLINES]
@@ -104,7 +108,7 @@ def source_audit():
     )
     audit_text = (ROOT / PACKAGE / "Audit.lean").read_text(encoding="utf-8")
     explicit = PRINT.findall(audit_text)
-    require(len(MAIN_TARGETS) == 13 and Counter(explicit) == Counter(MAIN_TARGETS),
+    require(len(HEADLINES) == 9 and len(MAIN_TARGETS) == 19 and Counter(explicit) == Counter(MAIN_TARGETS),
             f"Audit targets differ: {set(explicit) ^ set(MAIN_TARGETS)}")
     rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
     config = (ROOT / "lakefile.toml").read_text(encoding="utf-8")
@@ -124,7 +128,9 @@ def source_audit():
         require(not re.search(r"^\s*(?:(?:public|private|meta)\s+)*import\s", body[header.end():], re.M),
                 f"Unexpected import outside header in {path}")
     require(imports[PACKAGE] == [AUDIT], "The root must import Audit alone")
-    require(imports[PACKAGE + ".SpecGates"] == ["Mathlib"], "Native specifications need only Mathlib")
+    for mod in SPEC_MODULES:
+        require(imports.get(f"{PACKAGE}.{mod}") == ["Mathlib"],
+                f"{mod} must depend on Mathlib alone")
     visited = set()
 
     def visit(name, ancestors):
@@ -138,7 +144,7 @@ def source_audit():
         visited.add(name)
     visit(PACKAGE, set())
     require(visited == set(modules), f"Unreachable source modules: {set(modules)-visited}")
-    specs = (package / "SpecGates.lean").read_text(encoding="utf-8")
+    specs = "\n".join((package / f"{mod}.lean").read_text(encoding="utf-8") for mod in SPEC_MODULES)
     main = (package / "Main.lean").read_text(encoding="utf-8")
     require(re.findall(r"^def (\w+) : Prop :=", specs, re.M) == list(HEADLINES),
             "Unexpected specification declarations")
@@ -158,8 +164,9 @@ def source_audit():
         require(re.search(rf"^theorem {name} : SpecGate\.{name} :=\s*\S", main, re.M),
                 f"Missing headline {name}")
     bundle = r"\s*∧\s*".join(rf"SpecGate\.{name}" for name in HEADLINES)
-    require(re.search(rf"^theorem verified_bundle :\s*{bundle}\s*:=\s*\S", audit_text, re.M),
-            "Missing unconditional bundle")
+    proofs = r"\s*,\s*".join(HEADLINES)
+    require(re.search(rf"^theorem verified_bundle :\s*{bundle}\s*:=\s*⟨{proofs}⟩$", audit_text, re.M),
+            "Missing unconditional bundle of the nine headline proofs")
     return {
         "reachable": sorted(visited),
         "native_gates": list(HEADLINES),

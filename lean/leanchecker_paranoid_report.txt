@@ -1,6 +1,6 @@
 KPW2003 leanchecker-paranoid --from-export
 Lean v4.35.0
-Export SHA-256: a6dd1abc0ede8b05d5ec0e0868f1fe7aeabe4e04d37d1a4ebd2044871fc67dcd
+Export SHA-256: 93b5c0bbc4032451c68959c2ceffb03766863ed9e2b94ae69985b29da319fd14
 Exit code: 0
-Seconds: 28.6
+Seconds: 19.0
 Lean default kernel accepts the solution

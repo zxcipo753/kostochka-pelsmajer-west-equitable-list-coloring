@@ -68,13 +68,12 @@ We prove that if each vertex of an \(n\)-vertex graph of maximum degree
 less than \(k\) is given a list of \(k\) colors, then there is a proper
 coloring from the lists in which no color occurs more than
 \(\lceil n/k\rceil\) times. This proves the equitable list coloring
-conjecture of Kostochka, Pelsmajer and West. We consider a coloring with
-one excess vertex and organize the possible recolorings by the classes
-that every route to a vacancy must visit. In the resulting dominator
-forest we divide each regular tree into a prefix and a tail.
-A matching bounds the total size of the prefixes. Counting edges
-with different weights at their two ends allows us to assign zero
-cost to moves from a prefix into its tail.
+conjecture of Kostochka, Pelsmajer and West. Starting with one color class
+over capacity, we organize the possible moves by the classes that
+every path to a vacancy must visit. A matching in the resulting
+dominator forest bounds the size of a prefix in each regular tree.
+Counting edges with different weights at their two ends makes a move
+from the prefix into the remaining tail cost zero in the degree estimate.
 \end{abstract}
 
 \pdfbookmark[1]{Introduction}{intro}
@@ -106,54 +105,54 @@ In particular, \(G\) is equitably \(k\)-choosable for every \(k\ge r+1\).
 \end{mainthm}
 
 The empty graph of order zero satisfies the conclusion vacuously.
-The bound on \(k\) is sharp for \(K_{r+1}\) with identical lists.
-The capacity is sharp as well, by averaging when all lists coincide.
+For \(r\ge1\) the bound on \(k\) is sharp for \(K_{r+1}\) with identical lists.
+The capacity is sharp by averaging for a common list of size \(k\).
 We work at the given \(k\) throughout, since increasing \(k\) can
 decrease the capacity.
 
 \paragraph{Background.}
-Kostochka, Pelsmajer and West~\cite{KPW} proved the assertion for
-\(n\le 2k\). Pelsmajer~\cite{Pelsmajer} and Wang
+Kostochka, Pelsmajer and West~\cite[Theorem~1.1]{KPW} proved the
+assertion for \(n\le 2k\). Pelsmajer~\cite{Pelsmajer} and Wang
 and Lih~\cite{WL} independently settled the subcubic case.
-Kierstead and Kostochka gave a short exchange proof of the ordinary
-theorem~\cite{KK08} and studied the relation between equitable and nearly
-equitable colorings~\cite{KK10}. For fixed degree bound, Kierstead,
-Kostochka, Mydlarz and Szemer\'edi~\cite{KKMS} gave a quadratic-time
-algorithm for ordinary equitable coloring.
-
-For lists, Kierstead and Kostochka~\cite[Theorem 4]{KK13} proved the
-conjecture through maximum degree seven. They also proved that for
-\(\Delta(G)\le r\) and \(n\ge r^3\), lists of size \(k\ge r+2\)
-suffice. Kierstead, Kostochka and Xiang~\cite{KKX} established the
-conjecture for planar graphs. At arbitrary order, Peng and
-Wu~\cite[Theorems 2 and 3]{PW} proved sufficiency of
+Kierstead and Kostochka adapted their exchange proof of the ordinary
+theorem~\cite{KK08} to lists. They proved the conjecture through
+maximum degree seven and showed that \(k\ge r+2\) suffices for
+\(n\ge r^3\)~\cite[Theorem~4(a),(c)]{KK13}. Kierstead, Kostochka
+and Xiang~\cite{KKX} proved the conjecture for planar graphs.
+Our earlier bounds~\cite[Theorems~2 and~3]{PW} are
 \[
            k\ge r+1+\ceil{\frac{17+\sqrt{48r+481}}{6}}
 \]
-for \(r\ge1\), and of \(k\ge r+1\) for \(1\le r\le21\).
+for \(r\ge1\) and \(k\ge r+1\) for \(1\le r\le21\), at every order.
 
-\paragraph{The argument.}
-Following Kierstead and Kostochka~\cite{KK13}, start with one class
-of size \(s+1\). A class is accessible if a chain of possible moves
-leads from it to a vacancy. Each vertex in an inaccessible class
-must meet every accessible class on its list. Replacing a unique
-neighbor by this vertex may open a new route to a vacancy, but
-it may also destroy old routes.
+\paragraph{The obstacle at zero surplus.}
+We seek a path of moves from a class of size \(s+1\) to one of
+size less than \(s\). A class with a path to a vacancy is
+\emph{accessible}. Each vertex in an inaccessible class must meet
+every accessible class on its list. Replacing a unique neighbor
+by this vertex may open a new path, but it may also block an old one.
+We fix one route from each accessible class, then record in a second
+forest the classes unavoidable on \emph{every} route. As in~\cite{PW},
+the obstructions to exchange force a matching of edges common to
+the two forests.
 
-One forest fixes a route from each accessible class to a vacancy.
-A second records the classes common to \emph{all} such routes.
-As in~\cite{PW}, counting exchanges forces a matching among edges
-common to both forests. Its size limits branching in the second forest.
+A large matching still permits long paths. Near the root of such a path
+one vertex may have moves to almost the entire path. The numerical
+example of~\cite[Theorem~4]{PW} shows why the earlier counts leave
+room for this at \(k=r+1\). We count accessible edges from both ends
+with separate weights. In Lemma~\ref{lem:reverse} a move \(W\to Q\)
+in a controlled tree costs at most \(1+\rho_W-\rho_Q\). It costs
+nothing if \(\rho_W=0\) and \(\rho_Q=1\). Lemma~\ref{lem:prefix}
+places this change of weight where the matching bounds the number
+of classes left on the root side. Section~\ref{sec:global} completes
+the proof. Section~\ref{sec:paths} returns to the example.
 
-To remove the surplus in~\cite{PW}, Lemma~\ref{lem:reverse} uses
-one weight to sum degree bounds and another to count edges from
-the opposite end. A move from \(W\) to \(Q\) costs at most
-\(1+\rho_W-\rho_Q\), hence zero if \(\rho_W=0\) and \(\rho_Q=1\).
-Lemma~\ref{lem:prefix} assigns these weights to a prefix and a tail
-of each regular tree. The matching bounds the total prefix size.
-Section~\ref{sec:global} completes the proof and Section~\ref{sec:paths}
-illustrates the gain on three paths. Appendix~\ref{sec:appendix}
-proves the theorems of Hall and of Hajnal and Szemer\'edi.
+\paragraph{Related results.}
+In subsequent work we adapted this argument to prove strong equity,
+which also limits the number of colors attaining \(s\) to
+\(n-(s-1)k\)~\cite[Theorem~B]{SEL}. We later gave a polynomial-time
+algorithm achieving both bounds~\cite[Theorem~1]{ALG}.
+Appendix~\ref{sec:appendix} makes the present proof self-contained.
 
 \begin{table}[!b]
 \centering\small
@@ -176,7 +175,7 @@ Symbols & Meaning & Section\\
 \(f_R,\alpha_W\) & Prices at a short root and a controlled full class & \ref{sec:dom}\\
 \(F,j\) & Total root price and total reverse weight & \ref{sec:dom}\\
 \(d_i,\ell_i,x_i\) & Full classes, deficiency and prefix size of \(T_i\) & \ref{sec:trees}--\ref{sec:global}\\
-\(X,l,\eta\) & Total prefix size, trees with \(x_i=\ell_i+1\), shortfall & \ref{sec:global}\\
+\(X,L_+,\eta\) & Total prefix size, trees with \(x_i=\ell_i+1\), shortfall & \ref{sec:global}\\
 \bottomrule
 \end{tabular*}
 \end{table}
@@ -209,8 +208,9 @@ colors. This also covers \(j=0\).
 
 By Lemma~\ref{lem:small} we may now assume \(s\ge3\).
 Suppose the conclusion fails. Fix the vertex set and the lists
-and choose a counterexample with the fewest
-edges. An edgeless graph can be colored greedily, since filling all
+and choose, among spanning subgraphs for which the conclusion fails,
+one with the fewest
+edges. Continue to call it \(G\). An edgeless graph can be colored greedily, since filling all
 \(k\) colors of the next list to capacity would already require
 \(ks\ge n\) vertices. Delete an edge \(uv\) and take an equitable
 \(L\)-coloring of \(G-uv\). Then \(u\) and \(v\) have the same color.
@@ -239,12 +239,14 @@ classes of size at most \(s\), maximize
 \[
                          (|\A_0|,|A|)
 \]
-in lexicographic order. We keep this coloring fixed.
+in lexicographic order. Both the excess color and the set of used colors may vary in this
+choice. We keep the maximizing coloring fixed.
 
 On a simple path \(X_0\to\cdots\to X_t\) ending at a short class,
 move one witness of each arc, starting with the last arc and working
 backwards. At the time of each move the target is a subset of its
-original class. Each internal class loses and gains one vertex.
+original class. Each internal class loses and gains one vertex. We may always
+stop at the first short class.
 We call this operation a \emph{shift}. In particular, a path from
 \(V^+\) to \(\A_0\) would give an equitable coloring. Thus the family
 \(\B'\) of classes reachable from \(V^+\), including \(V^+\), lies
@@ -292,7 +294,8 @@ It meets each such class, since a move into it would make its own
 class accessible. This proves \eqref{eq:Bdegree} and
 \(|\A|\ge a\), whence \(|\A_0|=|\A|-c\ge z\).
 
-One may choose the forest by decreasing distance to \(\A_0\).
+For each full accessible class, choose an arc decreasing the
+distance to \(\A_0\) by one. These arcs give the required forest.
 If a full class admitted a move to a short class of size at most
 \(s-2\), the source would become short and the target would remain
 short. This again contradicts the first extremal choice.
@@ -305,8 +308,8 @@ properly colored from its lists using each color of \(\B\) exactly
 delete it and shift on a simple path from \(V^+\) to its old class,
 which now has a vacancy. For \(y\in V^+\) deletion alone suffices.
 
-Set \(M=\sum_{y\in B}o_y\). A small value of \(M\) allows more
-freedom in the choice of the deleted vertex.
+Set \(M=\sum_{y\in B}o_y\). The following deletion criterion is due to
+Wu and Peng~\cite[Lemma~3.2]{WP10}. We give an averaging proof.
 
 \begin{lemma}[Few omissions]\label{lem:omissions}
 If \(M<b\), every vertex of \(B\) is deletable.
@@ -333,6 +336,9 @@ Use the following family of \emph{heavy} classes and its union.
  \qquad H=\bigcup_{Y\in\HH}Y .
 \]
 We call vertices in \(H\) heavy and those in \(B\setminus H\) light.
+Thus we use all of \(B\) whenever deletion is guaranteed by the
+omission count. If we use a proper subset, the omissions themselves
+will contribute to the final inequality.
 Define
 \begin{equation}\label{eq:parameters}
  m=|\HH|,\quad \gamma=b+m,\quad \eps=a-m-1,\quad
@@ -431,7 +437,9 @@ For (3), suppose \(y_0\ne y\) is another solo payer of \(v\) and
 balanced coloring of \(B\setminus\{y\}\). Now \(y_0\) witnesses
 \(C'\to Z'\), so \(C'\) is accessible. Since \(k>d_{V(G)}(v)\),
 some color in \(L(v)\) is absent from the colored neighborhood of
-\(v\). If it is empty or belongs to \(\A\cup\{C'\}\), we can insert
+\(v\). The color of \(Z'\) is present on \(y\), and that of \(C'\)
+on \(y_0\). If the missing color is empty or belongs to \(\A\),
+we can insert
 \(v\), shifting first if necessary. Otherwise inserting \(v\) makes
 a class in \(\B\setminus\{C'\}\) the sole excess class. The short
 colors are unchanged, and all the paths just obtained in
@@ -453,7 +461,12 @@ are distinct, since a given payer has at most one solo hit in the
 unique forest parent of \(W\). Each is adjacent to \(p_W\), so none
 can have a solo hit in \(W\), by Lemma~\ref{lem:solo}(1).
 
-\begin{lemma}[Independent set and matching cover]\label{lem:matching}
+\paragraph{Counting the hits left by a partial cover.}
+A marked hit uses two classes, its own and a child certifying the
+mark. For a fixed payer these pairs are disjoint. We count what
+remains when a set of classes meets some or all of the pairs.
+
+\begin{lemma}[Matching of genuine edges]\label{lem:matching}
 We have
 \begin{equation}\label{eq:hhat}
                    \hh\le m,\qquad\text{equivalently}\qquad 2m\ge a+1 .
@@ -462,63 +475,66 @@ If \(\hh>0\), the subforest \(\Fg\) of genuine edges contains a
 matching of size at least \(\hh\).
 \end{lemma}
 \begin{proof}
-Choose a maximal independent set \(J\) in \(G[H]\) and put
-\(x=|J|-s\). The closed neighborhoods of its vertices cover \(H\).
-Since \(1+d_y=m-\delta_y\le m\), we obtain
+Assign nonnegative weights \(w_y\) to the vertices of \(H\), of sum
+at most one on each clique of \(G[H]\), such that
+\(\sum_{y\in H}w_y(1+d_y)\ge |H|\).
+For example, take the indicator of a maximal independent set, whose
+closed neighborhoods cover \(H\). Another choice, used in
+Section~\ref{sec:paths}, is \(w_y=1/(1+d_y)\), since each vertex of
+a clique of order \(t\) has \(1+d_y\ge t\). Put \(x=\sum_{y\in H}w_y-s\).
+As \(1+d_y=m-\delta_y\), we have
 \begin{equation}\label{eq:coverJ}
- \sum_{y\in J}(1+d_y)\ge ms+1,\qquad
- x\ge1,\qquad \sum_{y\in J}\delta_y\le mx-1 .
+             0\le\sum_{y\in H}w_y\delta_y\le mx-1,\qquad x>0 .
 \end{equation}
-For a fixed \(y\), distinct marked hits require distinct marking
-children, since the hits lie in distinct parent classes. Each such
-child contains a neighbor \(p_W\) of \(y\) and cannot be a solo-hit
-class of \(y\). It is counted in \(t_y+u_y\le\delta_y\). Consequently
-\(y\) has at least \(s_y-t_y-u_y\ge a-2\delta_y\) unmarked hits.
 
-By Lemma~\ref{lem:solo}(1),(3), unmarked hits from \(J\) have
-distinct recipients, all avoiding the \(c\) fixed witnesses. Thus
-\[
- a(s+x)-2(mx-1)
- \le \sum_{y\in J}(a-2\delta_y)
- \le |A|-c=as-1-p-c .
-\]
-It follows that
-\begin{equation}\label{eq:independent}
-                         (2m-a)x\ge c+3+p>0 ,
+Let \(\Omega\) be any set of nonisolated vertices of \(\Fg\) and
+write \(u=|\Omega|\). Let \(b_y(\Omega)\) count genuine edges
+\(W\to Z\) with both ends outside \(\Omega\) and \(yp_W\in E(G)\).
+We claim that
+\begin{equation}\label{eq:partial}
+ \sum_{y\in H} w_y b_y(\Omega)
+      \ge (a-m-u)x+c-u+2+p .
 \end{equation}
+For each marked hit of \(y\), pair its class with one marking child.
+These children are distinct by the unique parent property, and none
+is a solo-hit class of \(y\) by Lemma~\ref{lem:solo}(1). Regard the
+unmarked hits as singletons. At most \(u\) of the disjoint pairs
+and singletons meet \(\Omega\), and at most \(b_y(\Omega)\) pairs
+avoid it. This leaves at least \(a-\delta_y-u-b_y(\Omega)\) unmarked
+hits outside \(\Omega\).
+
+At each recipient the unmarked payers form a clique by
+Lemma~\ref{lem:solo}(3), so their total weight is at most one.
+The \(c\) fixed witnesses receive no such hits. Each class in
+\(\Omega\) removes exactly \(s-1\) possible recipients, since a
+full class contains one fixed witness and a nonisolated short class
+has size \(s-1\). Hence
+\[
+ (a-u)(s+x)-(mx-1)-\sum_{y\in H}w_y b_y(\Omega)
+          \le |A|-c-u(s-1).
+\]
+Using \eqref{eq:sizes} gives \eqref{eq:partial}.
+
+For \(\Omega=\varnothing\), each child counted by \(b_y(\varnothing)\)
+contains a neighbor of \(y\) and cannot be a solo-hit class of \(y\).
+Thus \(b_y(\varnothing)\le t_y+u_y\le\delta_y\). Combining
+\eqref{eq:coverJ} and \eqref{eq:partial} gives
+\[
+                         (2m-a)x\ge c+3+p>0 ,
+\]
 which proves \eqref{eq:hhat} by integrality.
 
-Let \(\Omega\) be a minimum vertex cover of \(\Fg\) and let
-\(\nu=|\Omega|\). The maximum matching size of a forest equals
-its minimum cover size. Indeed, for a leaf \(u\) with neighbor \(v\),
-delete \(u,v\). To a matching of the remaining forest add \(uv\),
-and to a cover add \(v\). Induction from the edgeless forest gives
-a matching and a cover of equal size, and every cover meets every
-edge of a matching.
-
-Fix \(y\in J\). Map each of its solo-hit classes in \(\Omega\) to
-itself and each marked solo-hit class outside \(\Omega\) to a
-marking child, necessarily in \(\Omega\). The map is injective by
-the unique parent property and the exclusion of solo hits in a
-marking child. Thus at least \(s_y-\nu\ge a-\nu-\delta_y\) unmarked
-hits lie outside \(\Omega\). By \eqref{eq:coverJ} these give at
-least \((a-\nu)(s+x)-(mx-1)\) distinct recipients.
-
-Write \(i=|\Omega\cap\A_0|\). A minimum cover contains no isolated
-vertices. Hence each of these \(i\) short classes has a child in
-\(\F\) and has size \(s-1\) by Lemma~\ref{lem:unused}(3).
-The cover contains \(\nu s-i\) vertices of \(A\), and
-\(c-\nu+i\) fixed witnesses lie outside it. We conclude that
+Now take a minimum vertex cover of \(\Fg\). It contains no isolated
+vertex, \(u\le c\) since the full classes cover every edge, and
+\(b_y(\Omega)=0\) for every \(y\). Thus
 \[
-\begin{aligned}
- (a-\nu)(s+x)-(mx-1)
- &\le as-1-p-(\nu s-i)-(c-\nu+i)\\
- &=(a-\nu)s+\nu-c-1-p .
-\end{aligned}
+                     (u-a+m)x\ge c-u+2+p>0 ,
 \]
-Equivalently, \((\nu-a+m)x\ge c-\nu+2+p\). The \(c\) full
-classes cover all genuine edges, so \(\nu\le c\). The right side
-is positive, and \(\nu\ge a-m+1=\hh\).
+so \(u\ge a-m+1=\hh\). In a forest a matching of size \(u\) exists.
+Indeed, delete a leaf and its neighbor, extend an inductively obtained
+matching by their edge, and extend a cover of the same size by the
+neighbor. Starting with the edgeless forest this gives a matching
+and a cover of equal size, necessarily optimal.
 \end{proof}
 
 \section{The dominator forest and the reverse count}\label{sec:dom}
@@ -587,7 +603,7 @@ make it a full root after the common sink is removed.}
 \leavevmode
 \begin{enumerate}
 \item Let \(r_0\) be a sink reachable from every vertex of a
-finite digraph. There is a tree on the same vertices rooted at
+finite digraph. There is a unique tree on the same vertices rooted at
 \(r_0\) in which the strict ancestors of each \(X\) are exactly
 \(S(X)\). In our forest \(\D\) every short class is a root, and
 the strict descendants \(\desc_{\D}(P)\) are exactly the \(e(P)\)
@@ -630,7 +646,10 @@ path from \(X\) to the sink because each such path passes through
 iteration ends at \(r_0\). The parent edges connect all vertices
 to \(r_0\), with one edge per nonroot, hence form a tree. The
 identity shows that its strict ancestors of \(X\) exhaust \(S(X)\).
-Deleting the sink preserves all ancestor relations between classes.
+These ancestor sets determine the tree, since the parent is the
+unique strict ancestor with no other ancestor of \(X\) strictly
+between it and \(X\). Deleting the sink preserves all ancestor
+relations between classes.
 For a short \(R\), the arc \(R\to r_0\) gives \(S(R)=\{r_0\}\).
 
 For (2), a genuine edge \(W\to P\) gives \(P\in S(W)\).
@@ -757,6 +776,8 @@ A direct estimate would charge each bad vertex in \(W\) for every
 class in \(\T(W)\). Instead, we count some of the edges contributing
 to \(d_A(v)\) from the opposite end. The next lemma permits an
 independent choice of how much of the degree to count in reverse.
+In particular, a class omitted from the sum of degree bounds can
+still supply a lower bound on the edges entering the sum.
 
 Select any of the nontrivial components of \(\D\) with a short
 root and call them \emph{controlled}. Let \(\C\) be their set of
@@ -852,7 +873,8 @@ full root both \(\lambda_W\) and \(\rho_W\) vanish. At any other
 ignored full class, \(\lambda_W=0\) and every possible target lies
 in the same component, by \eqref{eq:targets}. All its classes have
 zero \(\lambda\)-weight, including the short root if present. For
-\(W\in\C\) the displayed error is at most \(1+\rho_W-\rho_Q\).
+\(W\in\C\) we have \(\lambda_W=1\) and \(\lambda_Q\le1\), so
+the displayed error is at most \(1+\rho_W-\rho_Q\).
 Since this is nonnegative and \(\Mov(v)\subseteq\T(W)\), the
 total error at \(v\) is at most \(\ds(W)\), and it vanishes at
 good vertices.
@@ -868,7 +890,11 @@ move errors just bounded, this gives \eqref{eq:reverse}.
 \end{proof}
 
 \subsection{Combining the bounds}
-The choices of \(\alpha_W\) govern the two ends of each transfer.
+We now have three choices to make. The reverse weights must total
+at least \(\eps\) to absorb the bad vertices at short roots. At a
+controlled full class we would like \(m\alpha_W\ge\ds(W)\) for the
+same reason. Increasing \(\alpha_W\), however, makes each incident
+transfer more expensive.
 We require for every pair \(W,V\in\C\) with \(\idom(V)=W\) that
 \begin{equation}\label{eq:compatibility}
                           \alpha_W+\alpha_V\le1 .
@@ -886,8 +912,9 @@ Writing \(t_+=\max\{t,0\}\), define
  \Sig&=\sum_{W\text{ ignored}}(2-E_W)\ge0 .
 \end{aligned}
 \]
-The two errors allow a small price at a full class or at its short
-parent when it is advantageous to pay for the discrepancy directly.
+We keep both errors explicit. Our choices will always give
+\(\Pi_1=0\), but it will be useful to allow \(\Pi_2>0\) at a
+short root sending few units.
 
 \Needspace{12\baselineskip}
 \begin{proposition}[Master inequality]\label{prop:master}
@@ -947,23 +974,24 @@ nonnegative terms when both errors vanish gives \eqref{eq:simple}.
 \end{proof}
 
 \section{Matching deficiency and the prefix--tail decomposition}\label{sec:trees}
-We first bound the branching of \(\D\). If \(\eps>0\), then
-\eqref{eq:hhat} and Lemma~\ref{lem:nontrivial} give
-\begin{equation}\label{eq:cbig}
-             c=m+\hh-1-z\le2m-3 .
+Write \(\nu(T)\) for the maximum matching size of a tree or forest
+\(T\). In a component of \(\D\) call the number of full classes
+minus the maximum matching size its \emph{deficiency}. Every child
+endpoint of a matching is full. Thus the deficiency counts the full
+classes that are not child endpoints of a fixed maximum matching.
+It is additive over components.
+
+Lemmas~\ref{lem:matching} and~\ref{lem:dom}(2) give
+\(\nu(\D)\ge\hh\), trivially so if \(\hh\le0\). Since
+\(c=m+\hh-1-z\), \(\hh\le m\) and \(z\ge2\), it follows that
+\begin{equation}\label{eq:deficiency}
+       0\le c-\nu(\D)\le m-z-1,\qquad c\le2m-3 .
 \end{equation}
-By Lemmas~\ref{lem:matching} and~\ref{lem:dom}(2), there is a
-matching of size at least \(\hh\) in \(\D\). Its child endpoints
-are full. At most one of them is a direct child of a specified
-\(P\), since all those children have the same parent. Hence at
-least \(\hh-1\) full classes are outside the set of children of
-\(P\). The number of children is at most
+In particular \(m\ge z+1\). Among the children of any given \(P\)
+at most one can be a child endpoint of the matching, since each
+would have to be matched to \(P\). Hence
 \begin{equation}\label{eq:branch}
-                       c-\hh+1=m-z\le m-2 .
-\end{equation}
-If \(\eps\le0\), we instead have \(a\le m+1\), so
-\begin{equation}\label{eq:csmall}
-                         c=a-z\le m-1 .
+       |\{W:\idom(W)=P\}|\le c-\nu(\D)+1\le m-z\le m-2 .
 \end{equation}
 
 \Needspace{8\baselineskip}
@@ -976,8 +1004,8 @@ In any nontrivial component \(T\) of \(\D\),
 \end{lemma}
 \begin{proof}
 Take a deepest vertex \(P\) with children. All its \(d\) children
-are leaves, so \(e(P)=d\), where \(1\le d\le m-1\) by
-\eqref{eq:branch} or \eqref{eq:csmall}. Each child \(W\) is full,
+are leaves, so \(e(P)=d\), where \(1\le d\le m-2\) by
+\eqref{eq:branch}. Each child \(W\) is full,
 has \(O_W=0\), and contains the bad vertex \(p_W\). At good vertices
 \(\tau_v\le0\), and at bad vertices of \(W\) we have
 \(\tau_v\le|\Mov(v)|\le d\) by \eqref{eq:targets}. Thus
@@ -991,15 +1019,6 @@ All other full classes contribute nonnegative amounts by
 \end{proof}
 
 \subsection{Regular and exceptional components}
-Write \(\nu(T)\) for the maximum matching size of a tree or forest
-\(T\). In a component of \(\D\) call the number of full classes
-minus the maximum matching size its \emph{deficiency}. It counts
-the full classes that are not child endpoints of a fixed maximum
-matching. Deficiency is additive over components. In particular,
-when \(\eps>0\),
-\begin{equation}\label{eq:deficiency}
-             c-\nu(\D)\le c-\hh=m-z-1 .
-\end{equation}
 Each component with a full root contributes at least one, since
 the root cannot be a child endpoint. Let \(v_0\) count these
 components, including isolated full roots.
@@ -1020,12 +1039,9 @@ and \emph{exceptional} otherwise. An exceptional tree has
 \(\ell_i\ge\lfloor m/2\rfloor\), by \eqref{eq:half} if \(d_i\ge m\)
 and directly otherwise. Also \(d_i\ge\ell_i+1\) since \(\nu_i\ge1\).
 
-There is at most one exceptional tree. If \(\eps>0\), two would
+There is at most one exceptional tree. Two would
 contribute deficiency at least \(2\lfloor m/2\rfloor\ge m-1\),
 whereas \eqref{eq:deficiency} allows at most \(m-z-1\le m-3\).
-If \(\eps\le0\), two would contain at least
-\(2(\lfloor m/2\rfloor+1)\ge m+1\) full classes, contrary to
-\eqref{eq:csmall}.
 
 Control exactly the regular trees. Let \(\iota=1\) if an exceptional
 tree \(T_g\) exists and \(\iota=0\) otherwise, setting \(d_g=\ell_g=0\)
@@ -1041,14 +1057,17 @@ If the reverse weights were zero throughout a tree, the price
 needed at a child of its root would be \(d_i/m\) to make its term
 in \(\Pi_1\) vanish. Assigning weight one to a tail reduces this
 price. The division must also respect \eqref{eq:compatibility} on
-both sides of the boundary.
+both sides of the boundary. Far enough down a branch we can afford
+to charge for the entire target set and one extra unit for a move
+back across the boundary. This is the reason for the split rule
+below.
 
 \Needspace{6\baselineskip}
 \begin{lemma}[Prefix--tail decomposition]\label{lem:prefix}
 Let \(T\) be a regular tree with short root \(R\), \(d\) full classes
-and deficiency \(\ell\). Its full classes can be partitioned into an
-ancestor-closed prefix \(X_T\) and a tail \(Y_T\), with
-\(x_T=|X_T|\), as follows.
+and deficiency \(\ell\). Its full classes can be partitioned into a
+prefix \(X_T\), closed under taking full ancestors, and a tail \(Y_T\)
+with the following properties. Write \(x_T=|X_T|\).
 \begin{enumerate}
 \item \(x_T\le\ell+1\).
 \item Set \(\rho=0\) on \(X_T\) and \(\rho=1\) on \(Y_T\).
@@ -1072,12 +1091,12 @@ Since \(d(V)\le d(P)-1\), a splitting parent has \(d(P)>m/2\).
 Two incomparable vertices have disjoint descendant sets, so
 \(d\le m-1\) puts all splitting parents on one chain. The parent
 of a splitting parent \(P\), if present, has at least \(d(P)+1\)
-descendants and hence also splits. Let \(X_T\) consist of all
-children of \(R\) and all children of splitting parents. Put all
-remaining full classes in \(Y_T\). This gives the claimed closure
-among full classes. Each prefix vertex with children has them
-either all in the prefix or all in the tail.
-Figure~\ref{fig:prefix} illustrates the construction.
+descendants and hence also splits. Take as \(X_T\)
+the children of \(R\) and of all splitting parents. The rest form \(Y_T\).
+
+The prefix is closed under taking full ancestors. Each prefix vertex
+with children has them either all in the prefix or all in the tail
+(Figure~\ref{fig:prefix}).
 
 \begin{figure}[htbp]
 \centering
@@ -1147,7 +1166,8 @@ By \eqref{eq:prefixmatched} and \eqref{eq:tailmatched},
 \begin{equation}\label{eq:prefixbound}
  x_T-\ell\le1+\floor{\frac{d-q}{2}}-\floor{\frac{r'}2}.
 \end{equation}
-We have \(d-q\le r'-1\), since \(d\le m-1\) and \(q+r'\ge m\).
+The vertices below \(V\) that are not child endpoints compensate
+for the matching edges above \(Q\). Indeed \(d-q\le r'-1\), since \(d\le m-1\) and \(q+r'\ge m\).
 Thus \eqref{eq:prefixbound} gives \(x_T\le\ell+1\). If \(d\le m-2\), then
 \(d-q\le r'-2\), so the bound improves to \(x_T\le\ell\)
 whenever a splitting parent exists.
@@ -1222,26 +1242,33 @@ in the tail. We have \(x_T\le d\le m-2\).
 If the tail is nonempty, then
 \(x_T+1\le d\le m-2\), so \(x_T+3\le m\), giving
 \eqref{eq:compatibility} on every full edge. If the tail is empty,
-there are no such edges. In particular, \(x_T=1\) forces an empty
-tail and gives the sole child price \(2/m\). This proves (4).
+there are no such edges. If \(x_T=1\), the tail is empty and the sole child has price \(2/m\).
 \end{proof}
 
+\Needspace{10\baselineskip}
 \section{Global choice of weights and completion of the proof}\label{sec:global}
+The two constraints on the weights pull in opposite directions.
+Increasing the total reverse weight \(j\) helps at the bad vertices
+in short classes, but may raise the sum \(F\) of the root prices.
+Once \(j\ge\eps\), if \(F\le1\) and both errors vanish, \eqref{eq:master} already gives
+a contradiction. We first choose the weights to meet the requirement on \(j\), then
+estimate the cost at the roots.
+
 For each regular tree \(T_i\) use Lemma~\ref{lem:prefix}, and write
 \(x_i=|X_{T_i}|\). Put
 \[
  X=\sum_{T_i\text{ regular}}x_i,\qquad
- l=|\{i:T_i\text{ is regular and }x_i=\ell_i+1\}|.
+ L_+=|\{i:T_i\text{ is regular and }x_i=\ell_i+1\}|.
 \]
-The integer \(l\) counts the trees for which the prefix uses one
-more vertex than the deficiency. If \(\eps>0\), summing the bounds
+The integer \(L_+\) counts the trees for which the prefix uses one
+more vertex than the deficiency. Summing the bounds
 on \(x_i\) and using \eqref{eq:deficiency} yields
 \begin{equation}\label{eq:X}
-               X+v_0+\ell_g\le m-z-1+l .
+               X+v_0+\ell_g\le m-z-1+L_+ .
 \end{equation}
-For either sign of \(\eps\), \eqref{eq:roots} gives
+The root bound \eqref{eq:roots} gives
 \begin{equation}\label{eq:l}
-                   l+\iota\le u_d\le\frac{3z-1}{2}.
+                   L_++\iota\le u_d\le\frac{3z-1}{2}.
 \end{equation}
 
 \subsection{Meeting the reverse weight requirement}
@@ -1269,15 +1296,15 @@ Choose \(j\) equal to that value, with no change to a regular tree.
 This includes the case \(d_g=0\), when the interval is a singleton.
 
 Suppose now that \(\eta>0\). Then
-\(\eps=\eta+c-v_0-X\ge\eta>0\), so \eqref{eq:X} applies.
-Substitution in \eqref{eq:eta} gives
+\(\eps=\eta+c-v_0-X\ge\eta>0\).
+Substitution of \eqref{eq:X} in \eqref{eq:eta} gives
 \begin{equation}\label{eq:etaUpper}
-      1\le\eta\le l-\ell_g-2\le l-2
+      1\le\eta\le L_+-\ell_g-2\le L_+-2
       \qquad(\eta>0).
 \end{equation}
 When \(\eta>0\), at most one regular tree has \(d_i=m-1\), since
-two would use \(2m-2>c\) full classes by \eqref{eq:cbig}.
-Thus at least \(l-1\ge\eta+1>\eta\) of the trees counted by \(l\)
+two would use \(2m-2>c\) full classes by \eqref{eq:deficiency}.
+Thus at least \(L_+-1\ge\eta+1>\eta\) of the trees counted by \(L_+\)
 have \(d_i\le m-2\) and qualify for Step 3 of Lemma~\ref{lem:prefix}.
 Use weight one throughout the full classes of \(T_g\) if it exists.
 Applying Step 3 to any \(\eta\) qualifying trees then raises \(j\)
@@ -1312,53 +1339,37 @@ Here \eqref{eq:F} gives \(F^*=X/m<1\). The left side of
 negative since \(\gamma+j+2>0\).
 
 \paragraph{Case I(b). One exceptional tree.}
-Now \(0\le F^*-1=X/m<1\). If \(\eps>0\), use \eqref{eq:X},
-\(2\ell_g\ge m-1\) and \(2l\le3z-3\), the last two by
+Now \(0\le F^*-1=X/m<1\). Use \eqref{eq:X},
+\(2\ell_g\ge m-1\) and \(2L_+\le3z-3\), the last two by
 \eqref{eq:exception} and \eqref{eq:l}. We obtain
 \begin{equation}\label{eq:Xexception}
- 2X\le 2m-2z-2-2\ell_g+2l-2v_0\le m+z-4 .
+ 2X\le 2m-2z-2-2\ell_g+2L_+-2v_0\le m+z-4 .
 \end{equation}
-If \(\eps\le0\), then \eqref{eq:csmall} and \eqref{eq:exception}
-give \(X\le c-d_g\le m-2-\lfloor m/2\rfloor<m/2\).
-
-In both cases
+We also have
 \begin{equation}\label{eq:jUpper}
-                       j\le m-2+(m/2-X)_+ .
+                       j+2\le m+(m/2-X)_+ .
 \end{equation}
-Indeed \(\eps=\hh-2\le m-2\). Also \(c\le 2m-3\) in either
-case since \(m\ge2\), and \(d_g\ge(m+1)/2\). The second entry
-of the maximum in \eqref{eq:j} is therefore at most
-\(3m/2-7/2-X\), which is less than the right side of
-\eqref{eq:jUpper}.
-
-In \eqref{eq:simple} the coefficient of \(X/m\ge0\) is at most
-\(3m+(m/2-X)_++(b-m)\). Subtract \((b-m)X/m\) from both sides.
-For \(b=m\) this leaves \(M\ge0\). For \(b>m\),
-\eqref{eq:dichotomy} and \eqref{eq:Xsmall} give
-\(M-(b-m)X/m\ge b-(b-m)X/m>m\). Since \(\Sig\ge m+1>m\)
-in both cases, we get the strict inequality
-\begin{equation}\label{eq:caseOne}
-               2z-2+c_*+m<
-                  \bigl(3m+(m/2-X)_+\bigr)\frac Xm .
-\end{equation}
-If \(X\le m/2\), set \(t=X/m\). For \(0\le t\le1/2\),
+Indeed \(\eps+2=\hh\le m\), while
+\(c\le2m-3\) and \(d_g\ge(m+1)/2\) give
+\(c-v_0-X-d_g+2\le3m/2-X\). This bounds both entries in
+\eqref{eq:j}. Since \(X/m<1\), the dichotomy~\eqref{eq:dichotomy}
+gives \((b-m)X/m\le M\). Apply \eqref{eq:simple}, cancel this
+part of the coefficient, and use \(\Sig\ge m+1\). We obtain
 \[
- 1-\left(2t+\left(\tfrac12-t\right)t\right)
-                 =(\tfrac12-t)(2-t)\ge0 .
+\begin{aligned}
+ 2z-2+c_*+m
+ &< 3X+(m/2-X)_+X/m\\
+ &\le X+\max\{m,2X\}\\
+ &\le c_*+m+z-2 .
+\end{aligned}
 \]
-The right side of \eqref{eq:caseOne} is then at most \(X+m\le c_*+m\).
-If \(X>m/2\), we must have \(\eps>0\), and \eqref{eq:Xexception}
-gives
-\[
-                 3X\le c_*+m+z-4<2z-2+c_*+m .
-\]
-Both conclusions contradict \eqref{eq:caseOne}. This disposes of
-Case I, in particular of all instances with \(\eps\le0\).
+For the middle inequality use \(X/m\le1\) and
+\(2X+2(m/2-X)_+=\max\{m,2X\}\). The last uses \(X\le c_*\),
+\eqref{eq:Xexception} and \(z\ge2\). This is a contradiction.
 
 \subsection{Case II. Positive shortfall}
-Suppose \(\eta>0\). By \eqref{eq:etaUpper}, \(l\ge3\), so
-\eqref{eq:l} gives \(z\ge3\). Since \(\eps>0\), we have
-\(0\le c-\nu(\D)\le m-z-1\) by \eqref{eq:deficiency}, whence
+Suppose \(\eta>0\). By \eqref{eq:etaUpper}, \(L_+\ge3\), so
+\eqref{eq:l} gives \(z\ge3\). By \eqref{eq:deficiency},
 \(m\ge z+1\ge4\). Now \(j=\eps\ge\eta>0\), \(3\le\hh\le m\),
 and \(\gamma+j+2=b+m+\hh=:P_0>0\). Define
 \begin{equation}\label{eq:theta}
@@ -1369,215 +1380,139 @@ From \eqref{eq:eta} and \eqref{eq:X},
 \begin{aligned}
  X+\eta
  &=2(X+v_0)-v_0+z-m-1\\
- &\le m+2l-z-3-2\ell_g-v_0 .
+ &\le m+2L_+-z-3-2\ell_g-v_0 .
 \end{aligned}
 \]
-When \(\iota=0\) this gives \(\theta\le 2l-z-3-v_0\).
+When \(\iota=0\) this gives \(\theta\le 2L_+-z-3-v_0\).
 When \(\iota=1\) use \(2\ell_g\ge m-1\) to get
-\(\theta\le2l-z-2-v_0\). In either event
+\(\theta\le2L_+-z-2-v_0\). In either event
 \begin{equation}\label{eq:thetaUpper}
-                         \theta\le2l-z-2 .
+                         \theta\le2L_+-z-2 .
 \end{equation}
 
 Let \(n_1\) count the one-edge trees with short root and \(n_2\)
 the two-edge stars with short root at the center. Since \(m\ge4\),
 both types are regular. Their triples \((d_i,\ell_i,x_i)\) are
 \((1,0,1)\) and \((2,1,2)\), respectively, so both are counted
-by \(l\). A two-edge path rooted at an end has triple \((2,1,1)\).
+by \(L_+\). A two-edge path rooted at an end has triple \((2,1,1)\).
 Indeed its middle vertex has one descendant and does not split.
-All other trees counted by \(l\) have at least three full classes.
+All other trees counted by \(L_+\) have at least three full classes.
 Consequently
 \begin{equation}\label{eq:stars}
- c_*\ge n_1+2n_2+3(l-n_1-n_2)=3l-2n_1-n_2,\qquad
- c_*+n_1\ge2l .
+ c_*\ge n_1+2n_2+3(L_+-n_1-n_2)=3L_+-2n_1-n_2,\qquad
+ c_*+n_1\ge2L_+ .
 \end{equation}
-Every tree counted by \(l\) except a one-edge tree contributes
+Every tree counted by \(L_+\) except a one-edge tree contributes
 at least one to the deficiency by \eqref{eq:half}. Hence
 \eqref{eq:deficiency} gives
 \begin{equation}\label{eq:starbudget}
-                  m\ge z+1+l-n_1\ge z+1+n_2 .
+                  m\ge z+1+L_+-n_1\ge z+1+n_2 .
 \end{equation}
 
-\paragraph{Lowering the prices at small stars.}
-Each unit entering a child \(W\) of a short root \(R\) comes
-from a distinct neighbor of \(p_W\) in \(B\). By \eqref{eq:recipient}
-and \eqref{eq:targets}, \(I_W\le d_B(p_W)\le b+e(R)\).
-All transfers from \(R\) enter its children. Thus
+\paragraph{How much can a small star send?}
+Keep every reverse weight and every full-class price fixed. At a
+controlled root we can replace \(f_R^*=\amax\) by zero. This lowers
+the main term on the right of \eqref{eq:master} by \(P_0 f_R^*\)
+and increases \(\Pi_2\) by \(O_R f_R^*\). Thus the net saving is
+\((P_0-O_R)f_R^*\), independently at each root.
+
+For a child \(W\) of \(R\), each unit entering \(W\) comes from a
+distinct heavy neighbor of \(p_W\). By \eqref{eq:recipient} and
+\eqref{eq:targets}, \(I_W\le d_B(p_W)\le b+e(R)\).
+There is a second bound independent of \(b\). Each heavy vertex has
+at most one solo hit in \(R\), so \(O_R\le |H|=ms+1\). Summing the
+incoming counts at the children and using this second bound gives
 \begin{equation}\label{eq:starout}
  O_R\le
  \begin{cases}
- b+1 &\text{on a one-edge tree},\\
- 2(b+2) &\text{on a two-edge star}.
+  1+\min\{b,ms\} &\text{on a one-edge tree},\\
+  2(b+2) &\text{on a two-edge star}.
  \end{cases}
 \end{equation}
-On a controlled tree, change \(f_R^*=\amax\) to zero, leaving all
-\(\rho_W,\alpha_W\) fixed. This is allowed in
-Lemma~\ref{lem:reverse}, and \eqref{eq:effective} is independent
-of the root prices. The right side of \eqref{eq:master} decreases
-by the signed amount
-\begin{equation}\label{eq:reduction}
-                P_0 f_R^*-O_R f_R^*=(P_0-O_R)f_R^* .
-\end{equation}
-The changes for different roots add. On each one-edge tree
-\(f_R^*\ge1/m\), so we save at least
+In particular, setting the price to zero on every one-edge tree
+saves at least
 \begin{equation}\label{eq:oneedge}
-                      \frac{m+\hh-1}{m} .
+            \frac{m+\hh-1+(b-ms)_+}{m}\,n_1 ,
 \end{equation}
-On a two-edge star when \(b=m\), we have \(f_R^*\ge2/m\) and
-\(P_0-O_R\ge\hh-4\). Lower the price if \(\hh>4\), and keep
-it unchanged for \(\hh\le4\), giving zero saving in the latter
-case. The saving on each such star is at least
-\begin{equation}\label{eq:twoedge}
-                 \frac{2(\hh-4)_+}{m}\ge\frac{\hh-4}{m}.
-\end{equation}
+since \(f_R^*\ge1/m\). The extra saving for \(b>ms\) will let us
+handle arbitrarily many inaccessible classes.
 
-\paragraph{Case II(a). Either \(b=m\) or \(\theta\le m\).}
-We claim
+\paragraph{Eliminating \(b\) from the bound.}
+Write \(D=2z-2+c_*\). We show that in all cases
 \begin{equation}\label{eq:twoA}
-  2z-2+c_*\le
-  \left(2+\frac{\hh}{m}\right)\theta
+ D\le \left(2+\frac{\hh}{m}\right)\theta
        -\frac{m+\hh-1}{m}n_1-\frac{\hh-4}{m}n_2 .
 \end{equation}
-For \(b=m\) this follows by applying
-\eqref{eq:oneedge} and \eqref{eq:twoedge} in \eqref{eq:master}
-and dropping nonnegative terms on the left. If \(b>m\) and
-\(\theta\le m\), use only \eqref{eq:oneedge}. Here
-\((b-m)\theta/m\le b-m\) even for \(\theta<0\), since \(b-m>0\).
-Thus \(M\ge b\) gives
-\[
- \frac{P_0\theta}{m}-M
- \le \left(2+\frac{\hh}{m}\right)\theta +b-m-b
- =\left(2+\frac{\hh}{m}\right)\theta-m .
-\]
-By \eqref{eq:starbudget} and \(\hh\le m\), we have
-\(m>n_2\ge(\hh-4)n_2/m\), proving the claim.
+If \(b=m\), then \(P_0=2m+\hh\). For a two-edge star,
+\(P_0-O_R\ge\hh-4\) and \(f_R^*\ge2/m\).
+Set its price to zero when \(\hh>4\), leaving it unchanged otherwise.
+This saves at least \((\hh-4)/m\) per star. Now
+\eqref{eq:master} and \eqref{eq:oneedge} give \eqref{eq:twoA}.
 
-The right side of \eqref{eq:twoA} equals
-\begin{equation}\label{eq:rewrite}
- 2\theta-n_1+\frac{\hh}{m}(\theta-n_1-n_2)
-                      +\frac{n_1+4n_2}{m}.
+Suppose \(b>m\), so \(M\ge b\). We need only the one-edge savings.
+Put \(q=(\theta-m)_+\). The two bounds we need are
+\begin{equation}\label{eq:q}
+                  q\le n_1,\qquad (s-1)q\le z-1 .
 \end{equation}
+For \(q=0\) both hold. Suppose \(\theta>m\). Then \eqref{eq:thetaUpper}
+and \eqref{eq:starbudget} give
+\(q\le L_+-2z-3+n_1<n_1\), by \eqref{eq:l}.
+An exceptional tree would give \(m\ge z+1+\ell_g\ge z+1+(m-1)/2\)
+by \eqref{eq:deficiency} and \eqref{eq:exception}. This forces
+\(m\ge2z+1\), contradicting \(m<\theta\le 2L_+-z-2\le2z-3\).
+Thus \(\iota=0\).
+By \eqref{eq:eta} and \eqref{eq:theta},
+\[
+ q=2\eta-z-v_0+1-m\le\eta-z-v_0-1\le L_+-z ,
+\]
+where \(m\ge\hh=\eps+2\ge\eta+2\) and \(\eta\le L_+-2\).
+Now \((s-1)L_+\le zs-1\) by \eqref{eq:roots}, proving \eqref{eq:q}.
+
+After applying \eqref{eq:oneedge} and subtracting \(M\) in
+\eqref{eq:master}, the terms beyond
+\((2+\hh/m)\theta-(m+\hh-1)n_1/m\) are bounded above by
+\[
+\begin{aligned}
+ \frac{(b-m)\theta-(b-ms)_+ n_1}{m}-M
+ &\le -m+\frac{(b-m)q-(b-ms)_+ n_1}{m}\\
+ &\le -m+(s-1)q\\
+ &\le -m+z-1\le -n_2 .
+\end{aligned}
+\]
+Here \(b-m\le m(s-1)+(b-ms)_+\), and the last two lines use
+\eqref{eq:q} and \eqref{eq:starbudget}. Since \(\hh\le m\), this
+proves \eqref{eq:twoA} also for \(b>m\).
+
+\paragraph{The final count.}
+Set \(t=\hh/m\in[0,1]\). Combining the two bounds in \eqref{eq:stars} with weights
+\(t\) and \(1-t\) gives \(c_*+(1+t)n_1+t n_2\ge(2+t)L_+\).
 By \eqref{eq:l} and \eqref{eq:starbudget},
-\(n_1\le l\le(3z-1)/2<4z+4\) and \(4m\ge4z+4+4n_2\).
-Thus the last fraction is strictly less than four. The rest of
-\eqref{eq:rewrite} is affine in \(\hh/m\in[0,1]\). For either
-sign of \(\theta-n_1-n_2\), the larger endpoint gives
-\begin{equation}\label{eq:max}
-             2z-2+c_*<\max\{2\theta-n_1,3\theta-2n_1-n_2\}+4 .
-\end{equation}
-Write \(D=2z-2+c_*\). Applying \eqref{eq:thetaUpper},
-\eqref{eq:stars}, and \(2l\le3z-1\) gives
 \[
-\begin{aligned}
- 3\theta-2n_1-n_2+4-D
- &\le 3l-5z\le -(z+3)/2<0,\\
- 2\theta-n_1+4-D
- &\le l+n_1+n_2-4z+2\\
- &\le 2l-4z+2\le1-z<0 .
-\end{aligned}
+ n_1+4n_2\le (3z-1)/2+4(m-z-1)<4m .
 \]
-This contradicts \eqref{eq:max}.
-
-\paragraph{Case II(b). Both \(b>m\) and \(\theta>m\).}
-Here the coefficient \(b-m\) can no longer be absorbed as in
-Case II(a). We reduce the total price before using the savings on
-the one-edge trees.
-
-First \(\iota=0\). Otherwise \eqref{eq:deficiency} and
-\eqref{eq:exception} give \(z\le m-1-\lfloor m/2\rfloor
-=\lceil m/2\rceil-1\). By \eqref{eq:l} and \eqref{eq:thetaUpper},
-\(\theta\le2z-5\le m-6\), a contradiction. We may therefore
-combine \eqref{eq:eta} and \eqref{eq:theta} to obtain
-\begin{equation}\label{eq:thetaEta}
-                    \theta=2\eta-z-v_0+1 .
-\end{equation}
-Put \(q_*=\theta-m\), a positive integer. We have \(\eps\ge\eta\) by
-\eqref{eq:eta}, so \(m\ge\hh=\eps+2\ge\eta+2\). Thus
-\begin{equation}\label{eq:qeta}
- q_*=2\eta-z-v_0+1-m\le\eta-z-v_0-1<\eta .
-\end{equation}
-Also \eqref{eq:thetaUpper}, \eqref{eq:starbudget} and
-\(l\le(3z-1)/2<2z+3\) give
-\begin{equation}\label{eq:qn}
- q_*\le(2l-z-2)-(z+1+l-n_1)=l-2z-3+n_1<n_1 .
-\end{equation}
-
-By \eqref{eq:qeta} and \eqref{eq:qn}, \(0<q_*<\min\{\eta,n_1\}\).
-Every one-edge tree is eligible for Step 3 of Lemma~\ref{lem:prefix}
-since \(1\le m-2\). Choose \(q_*\) such trees to form a family
-\(S_0\), and include them among the \(\eta\) trees on which we
-use Step 3. This is possible because at most one of the remaining
-\(l-q_*\) trees counted by \(l\) is ineligible, while
-\(\eta-q_*\le l-q_*-2\) by \eqref{eq:etaUpper}.
-
-Keep the resulting reverse weights, so \(j=\eps\). At each leaf
-\(W\) of a tree in \(S_0\), we have \(\rho_W=1\) and \(\ds(W)=2\).
-Reduce its price \(\alpha_W\) from \(2/m\) to \(1/m\). There is no
-full edge here to constrain the price. The cost in \(\Pi_1\) is
-\((2-m/m)_+N_W=N_W\le s\) per tree, so \(\Pi_1\le s q_*\).
-All other full prices and all effective costs remain unchanged.
-
-Temporarily set the short root prices to the new child maxima,
-denoting them by \(f_R^{**}\), with zero at isolated roots.
-Their sum is
+Moving the star terms in \eqref{eq:twoA} to the left gives
 \[
-            F^{**}=F^*-\frac{q_*}{m}
-                =1+\frac{\theta-q_*}{m}=2 .
+ 2z-2+(2+t)L_+
+ \le (2+t)\theta+\frac{n_1+4n_2}{m}
+ < (2+t)\theta+4 .
 \]
-Let \(\Sigma_1\) be the sum of \(f_R^{**}\) over all \(n_1\)
-one-edge trees. Every term is at least \(1/m\), so
-\(\Sigma_1\ge n_1/m>0\). Now set the prices of these roots to
-zero. We have \(F-1=1-\Sigma_1\) and, by \eqref{eq:starout},
-\(\Pi_2\le(b+1)\Sigma_1\). We keep the coefficient \(P_0\)
-exact since \(1-\Sigma_1\) may be negative. In \eqref{eq:master}
-use \(M\ge b\) and discard the nonnegative sum of the \emph{new}
-\(\alpha_W\)'s along with the other nonnegative terms. This gives
+Thus \(0\le 2z-6<(2+t)(\theta-L_+)\), since \(z\ge3\).
+In particular \(\theta>L_+\), so by \eqref{eq:thetaUpper} and
+\eqref{eq:l},
 \[
-\begin{aligned}
- 2z-2+c_*+b
- &\le P_0(1-\Sigma_1)+(b+1)\Sigma_1+s q_*\\
- &= b+m+\hh-(m+\hh-1)\Sigma_1+s q_*\\
- &< b+m+\hh-n_1+s q_* ,
-\end{aligned}
+ 2z-6<3(\theta-L_+)\le3(L_+-z-2)\le\tfrac32(z-5)<2z-6 .
 \]
-since \(m+\hh-1>m\). Canceling \(b\) and using
-\(c_*+n_1\ge2l\) from \eqref{eq:stars}, we get
-\begin{equation}\label{eq:finalLower}
-                     2z-2+2l<m+\hh+s q_* .
-\end{equation}
-On the other hand, \(m=\theta-q_*\), \(\hh\le m\) and
-\(s-2>0\). By \eqref{eq:thetaEta} and \eqref{eq:qeta},
-\begin{equation}\label{eq:finalUpper}
-\begin{aligned}
- m+\hh+s q_*
- &\le 2m+s q_*\\
- &=4\eta-2z-2v_0+2+(s-2)q_*\\
- &\le(s+2)\eta-sz-sv_0+4-s .
-\end{aligned}
-\end{equation}
-We use the capacity-dependent part of \eqref{eq:roots} here.
-Since \(l\le u_d\), we have \((s-1)l\le zs-1\), or
-\(l-z\le(l-1)/s\). Subtracting \(2z-2+2l\) from the last line
-of \eqref{eq:finalUpper} and applying \(\eta\le l-2\) gives
-\[
-\begin{aligned}
- (s+2)(\eta-z)-2l-sv_0+6-s
- &\le(s+2)(l-z)-2l-sv_0+2-3s\\
- &\le(1+2/s)(l-1)-2l-sv_0+2-3s\\
- &=-(1-2/s)(l-1)-sv_0-3s<0 .
-\end{aligned}
-\]
-Here \(s\ge3\), \(l\ge3\) and \(v_0\ge0\). This contradicts
-\eqref{eq:finalLower}. The two cases exhaust all possibilities,
-proving the Main Theorem. \hfill\(\square\)
+This contradiction completes the proof of the Main Theorem.
+\hfill\(\square\)
 
 \section{Why three paths do not obstruct the bound}\label{sec:paths}
 Peng and Wu~\cite[Theorem~4]{PW} give numerical incidence data for
 one maximal independent set with a vertex in each of the \(6000\)
-clique components of \(G[H]\). We test a hypothetical realization
-independently of the proof above. Here \(r=4031\), \(k=4032\),
+clique components of \(G[H]\). These data describe one choice of representatives, with no claim
+of simultaneous realizability. We give two obstructions to realizing
+them in an extremal coloring satisfying the exchange conditions. Here \(r=4031\), \(k=4032\),
 \(s=3000\), \(p=0\), \(M=b=4000\), \(b'=18\), \(a=32\),
-\(c=29\), \(z=3\) and \(x=6000-s=3000\).
+\(c=29\) and \(z=3\).
 Since \(M=b\), Section~\ref{sec:deletion}
 gives \(\HH=\B'\), \(m=18\), \(\eps=13\) and \(\hh=15\).
 
@@ -1638,81 +1573,34 @@ from \eqref{eq:simple} gives
 \[
  33=2(z-1)+c_*\le(4000+18+20+2)(-1/2)=-2020 .
 \]
-This contradiction uses neither \(s\) nor the internal edges of \(H\).
+This calculation needs neither the value of \(s\) nor the internal edges of \(H\).
 
-\paragraph{Counting unmarked hits with reciprocal weights.}
-In the general setting of Section~\ref{sec:exchange}, let
-\(\mathcal W\) consist of the children on genuine edges of \(\F\).
-For \(v\in A\) put
-\[
- U(v)=\{y\in H:(y,v)\text{ is an unmarked solo hit}\},
- \qquad t_v=|U(v)|.
-\]
-For \(y\in H\) recall that \(d_y=|N(y)\cap H|\) and \(s_y\)
-counts all its solo hits. Define
+\paragraph{A second obstruction, independent of the paths.}
+The same data prescribe \(G[H]\) as the disjoint union of \(5999\)
+copies of \(K_9\) and one \(K_{10}\), of total order \(54\,001=ms+1\).
+For this argument we need no assumption on the shape of either
+forest. Take \(\Omega=\varnothing\) and \(w_y=1/(1+d_y)\) in
+\eqref{eq:partial}. Each clique contributes one to the sum of
+the weights, so \(x=6000-s=3000\). Let \(\mathcal W\) consist of
+the child endpoints of all genuine edges. Counting incidences at
+their witnesses gives
 \[
 \begin{aligned}
- v_y&=|\{v\in A:y\in U(v)\}|,\\
- w_y&=|\{W\in\mathcal W:yp_W\in E(G)\}|,\qquad
- W_*=\sum_{y\in H}w_y=\sum_{W\in\mathcal W}d_H(p_W).
+ W_*:=\sum_{W\in\mathcal W}d_H(p_W)
+ &=\sum_{y\in H} b_y(\varnothing)\\
+ &\ge 9\sum_{y\in H}w_y b_y(\varnothing)\\
+ &\ge 9\bigl(14(6000-3000)+29+2\bigr)=378\,279 .
 \end{aligned}
 \]
-The last equality counts incidences at the witnesses. Distinct
-marked hits of \(y\) lie in distinct classes, and each marking
-child has a unique parent. Thus at most \(w_y\) hits are marked,
-so \(s_y\ge a-\delta_y\) gives
+But there are at most \(c\) such witnesses, so
+\(W_*\le c(k-1)=116\,899\). On the three specified genuine paths,
+\eqref{eq:recipient} and \eqref{eq:targets} give the sharper bound
+\(d_H(p_W)\le b+e(\idom(W))\), hence
 \[
-          v_y\ge s_y-w_y\ge a-m+1+d_y-w_y .
+ W_*\le29\cdot4000+2\binom{14}{2}+\binom{4}{2}=116\,188 .
 \]
-
-For distinct \(y,y'\in U(v)\), apply Lemma~\ref{lem:solo}(3)
-to the unmarked hit \((y,v)\) with second payer \(y'\). This
-gives \(yy'\in E(G)\), so \(U(v)\) is a clique in \(G[H]\).
-The restriction to unmarked hits is essential. Even at a good vertex
-the lemma does not require two marked payers to be adjacent.
-When \(t_v>0\), each \(y\in U(v)\) has \(d_y\ge t_v-1\) and
-contributes at most \(1/t_v\). When \(t_v=0\) the sum is empty.
-Also \(U(p_W)=\varnothing\) for each of the \(c\) distinct fixed
-witnesses by Lemma~\ref{lem:solo}(1). Consequently
-\[
- \sum_{y\in H}\frac{v_y}{1+d_y}
- =\sum_{v\in A}\sum_{y\in U(v)}\frac1{1+d_y}
- \le |A|-c=as-1-p-c .
-\]
-The lower bound on \(v_y\) makes the left side at least
-\[
- (a-m)\sum_{y\in H}\frac1{1+d_y}+|H|-
-                    \sum_{y\in H}\frac{w_y}{1+d_y}.
-\]
-Substituting \(|H|=ms+1\) and rearranging gives
-\[
- \sum_{y\in H}\frac{w_y}{1+d_y}
- \ge(a-m)\left(\sum_{y\in H}\frac1{1+d_y}-s\right)+c+2+p .
-\]
-
-In the example \(G[H]\) is the disjoint union of \(5999\) copies
-of \(K_9\) and one \(K_{10}\), of total order \(54\,001=ms+1\).
-Each clique contributes one to the reciprocal sum, giving \(6000\).
-Since \(w_y\ge0\) and \(1+d_y\) is either \(9\) or \(10\),
-\[
- W_*\ge9\sum_{y\in H}\frac{w_y}{1+d_y}
-       \ge9\bigl(14(6000-3000)+29+2\bigr)=378\,279 .
-\]
-For \(W\in\mathcal W\) with parent \(P\), Lemma~\ref{lem:dom}(2)
-gives \(P=\idom(W)\). Since \(W\) is full, \(p_W\) lists no empty
-color. Thus \eqref{eq:recipient} and \eqref{eq:targets} yield
-\[
- d_H(p_W)\le d_B(p_W)\le b+\tau_{p_W}
-          \le b+|\Mov(p_W)|\le b+e(P).
-\]
-Along a path of length \(d\) the parent counts \(e(P)\) are
-\(d,d-1,\ldots,1\). Summing at the witnesses therefore gives
-\[
-           W_*\le29\cdot4000+2\binom{14}{2}+\binom{4}{2}
-                    =116\,188 .
-\]
-Thus even three times the upper bound is less than the required
-number of incidences.
+The obstruction is already present in the total number of incidences
+required at the witnesses when all vertices of \(H\) are counted.
 
 \Needspace{20\baselineskip}
 \appendix
@@ -1911,32 +1799,51 @@ path to a short class within \(\A^*\). Let \(C\in\B^*\) be the
 and \(y_1y_2\notin E(G)\) by independence, \(y_2\) has no neighbor
 in \(Z'\) and witnesses \(C\to Z'\).
 
-The vertex \(z\) still meets each class of \(\A^*\) other than
-\(Z'\) by the terminal exchange. It sees the color of \(Z'\) on
-\(y_1\) and the color of \(C\) on \(y_2\). Since \(z\) has at most
-\(h-1\) neighbors, some color is absent from its neighborhood.
-Every such color belongs to \(\B^*\setminus\{C\}\). If \(b_0=1\)
-this is already impossible. Otherwise choose one such color \(D\)
-and insert \(z\) there. The insertion is proper and raises the
-size of \(D\) from \(d\) to \(d+1\), restoring exactly the size
-counts of the extremal choice. Neither \(C\) nor any class of
-\(\A^*\) changes in this insertion. All the old accessible names
-therefore remain accessible, and \(C\) is accessible via \(Z'\).
-This gives at least \(a_0+1\) accessible names, contradicting
-maximality and completing both inductions.
+By the terminal exchange \(z\) still meets every class of \(\A^*\)
+other than \(Z'\). It sees \(Z'\) on \(y_1\) and \(C\) on \(y_2\).
+Since \(z\) has at most \(h-1\) neighbors, it misses some name \(D\),
+necessarily in \(\B^*\setminus\{C\}\). If \(b_0=1\) this is already
+impossible. Otherwise insert \(z\) in \(D\), raising its size from
+\(d\) to \(d+1\) and restoring the required class sizes.
+Neither \(C\) nor any class of \(\A^*\) changes. All old accessible
+names remain accessible and \(C\) is accessible via \(Z'\). This
+contradicts maximality and completes both inductions.
 \end{proof}
 
-\Needspace{10\baselineskip}
-\section*{Formalization}
-The complete proof of the Main Theorem, together with its supporting theorems, has been formalized and machine-checked in Lean~4.35.0 with Mathlib (43 files, 6,564 lines; zero \texttt{sorry}, \texttt{admit}, custom axioms, \texttt{native\_decide}, \texttt{unsafe}, \texttt{implemented\_by}, or \texttt{extern}). Thirteen targets are audited in \nolinkurl{KPW2003.Audit}: the Main Theorem (\nolinkurl{KPW2003.kpw_equitable_list_coloring}), five supporting theorems (Hajnal--Szemer\'edi, Hall's marriage theorem, small capacities, the dominator forest, and the prefix--tail decomposition), six definitional (\texttt{rfl}) specification gates equating each target directly to its expanded Mathlib statement without custom definitions, and their conjunction \nolinkurl{KPW2003.Audit.verified_bundle}. All thirteen targets depend only on Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), compile cleanly under \texttt{lake --wfail build} (zero errors, zero warnings), pass export replay in \texttt{leanchecker} and \texttt{leanchecker-paranoid}, and pass independent typechecking of all 13,434 exported declarations (8,291 theorems) in the Rust kernel \texttt{nanoda\_bin} with zero errors.
+\Needspace{9\baselineskip}
+\paragraph{Formalization.}
+Every theorem, lemma, and obstruction in this paper is formalized end to end
+without external hypotheses in Lean~4.35.0 with Mathlib (50~files,
+7,835~lines; zero \texttt{sorry}, \texttt{admit}, custom axioms, or
+\texttt{native\_decide}). Nineteen targets are audited in
+\nolinkurl{KPW2003.Audit}: the Main Theorem
+(\nolinkurl{KPW2003.kpw_equitable_list_coloring}, for finite lists including
+order zero; trimming handles infinite lists), Lemma~\ref{lem:small}
+(\nolinkurl{small_capacities_theorem}), Section~\ref{sec:exchange}~\eqref{eq:partial}
+(\nolinkurl{weighted_partial_cover_bound}), Lemma~\ref{lem:dom}(1)
+(\nolinkurl{dominator_forest_theorem}), Lemma~\ref{lem:prefix}
+(\nolinkurl{prefix_tail_decomposition_theorem}), Section~6.3
+(\nolinkurl{unified_shortfall_closure}), Section~\ref{sec:paths}
+(\nolinkurl{section7_obstructions}), Theorems~\ref{thm:hall} and~\ref{thm:hs}
+(\nolinkurl{hall_marriage_theorem}, \nolinkurl{hajnal_szemeredi_theorem}),
+all nine native-Mathlib \texttt{rfl} specification gates, and
+\nolinkurl{KPW2003.Audit.verified_bundle}. All 19 targets use only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound},
+pass \texttt{lake -{-}wfail build}, \texttt{leanchecker}, and
+\texttt{leanchecker-paranoid}, and pass independent Rust \texttt{nanoda\_bin}
+typechecking of all 13,738 declarations with zero errors.
 
-\Needspace{8\baselineskip}
+\clearpage
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 
-\Needspace{.78\textheight}
+\Needspace{12\baselineskip}
+\begingroup
+\small
 \pdfbookmark[1]{References}{references}
 \begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+\setlength{\parsep}{0pt}
 \raggedright
 \bibitem{HS}
 A. Hajnal and E. Szemer\'edi,
@@ -1958,23 +1865,11 @@ A short proof of the Hajnal--Szemer\'edi theorem on equitable colouring,
 \emph{Combin. Probab. Comput.} \textbf{17} (2008), no.~2, 265--270.
 \doi{10.1017/S0963548307008619}.
 
-\bibitem{KK10}
-H.~A. Kierstead and A.~V. Kostochka,
-Equitable versus nearly equitable coloring and the Chen--Lih--Wu
-conjecture, \emph{Combinatorica} \textbf{30} (2010), no.~2, 201--216.
-\doi{10.1007/s00493-010-2420-7}.
-
 \bibitem{KK13}
 H.~A. Kierstead and A.~V. Kostochka,
 Equitable list coloring of graphs with bounded degree,
 \emph{J. Graph Theory} \textbf{74} (2013), no.~3, 309--334.
 \doi{10.1002/jgt.21710}.
-
-\bibitem{KKMS}
-H.~A. Kierstead, A.~V. Kostochka, M. Mydlarz and E. Szemer\'edi,
-A fast algorithm for equitable coloring,
-\emph{Combinatorica} \textbf{30} (2010), no.~2, 217--224.
-\doi{10.1007/s00493-010-2483-5}.
 
 \bibitem{KKX}
 H.~A. Kierstead, A. Kostochka and Z. Xiang,
@@ -2005,10 +1900,26 @@ Q. Peng and P. Wu,
 Equitable list coloring with square-root surplus at every order,
 Zenodo, 2026. \doi{10.5281/zenodo.25096136}.
 
+\bibitem{SEL}
+Q. Peng and P. Wu,
+Strongly equitable DP-coloring and list coloring,
+Zenodo, 2026. \doi{10.5281/zenodo.25109175}.
+
+\bibitem{ALG}
+Q. Peng and P. Wu,
+Deterministic polynomial-time strongly equitable list coloring at the
+maximum-degree threshold, Zenodo, 2026. \doi{10.5281/zenodo.25116835}.
+
 \bibitem{WL}
 W.-F. Wang and K.-W. Lih,
 Equitable list coloring of graphs,
 \emph{Taiwanese J. Math.} \textbf{8} (2004), no.~4, 747--759.
 \doi{10.11650/twjm/1500407716}.
+
+\bibitem{WP10}
+P. Wu and Q. Peng,
+Equitable list coloring at maximum degrees nine and ten,
+Zenodo, 2026. \doi{10.5281/zenodo.25087613}.
 \end{thebibliography}
+\endgroup
 \end{document}

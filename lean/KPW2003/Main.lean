@@ -1,6 +1,8 @@
 module
 
 public import KPW2003.GlobalClosure
+public import KPW2003.ManuscriptClosure
+public import KPW2003.Section7Obstructions
 
 @[expose] public section
 
@@ -28,5 +30,14 @@ theorem dominator_forest_theorem : SpecGate.dominator_forest_theorem :=
 
 theorem prefix_tail_decomposition_theorem : SpecGate.prefix_tail_decomposition_theorem :=
   Tree.build
+
+theorem weighted_partial_cover_bound : SpecGate.weighted_partial_cover_bound :=
+  Cover.build
+
+theorem unified_shortfall_closure : SpecGate.unified_shortfall_closure :=
+  ⟨Shortfall.bound, Census.manuscript_coloring⟩
+
+theorem section7_obstructions : SpecGate.section7_obstructions :=
+  Example.build
 
 end KPW2003

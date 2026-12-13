@@ -2,7 +2,7 @@
   "title": "The equitable list coloring conjecture of Kostochka, Pelsmajer and West",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publication_date": "2026-12-14",
   "creators": [
     {
@@ -16,14 +16,15 @@
       "affiliation": ""
     }
   ],
-  "description": "<p>For every finite simple graph G of order n and maximum degree at most r, every integer k ≥ r + 1 and every assignment of lists of at least k colors, there is a proper coloring from the lists in which no color occurs more than ⌈n/k⌉ times. This proves the equitable list coloring conjecture of Kostochka, Pelsmajer and West for all degrees and all orders.</p><p>The proof starts from a coloring with one excess vertex. Exchanges at unique neighbors force a matching in the dominator forest of the accessible color classes. Counting edges between accessible classes from both ends gives a weighted inequality in which the contribution of a possible move depends on the weights of its source and target. A decomposition of each regular tree into a prefix and a tail relates the choice of weights to its matching deficiency. A separate estimate at a deepest parent controls the possible exceptional tree.</p>",
+  "description": "<p>We prove that if each vertex of an n-vertex finite simple graph of maximum degree less than k is given a list of at least k colors, then there is a proper coloring from the lists in which no color occurs more than ⌈n/k⌉ times. This proves the equitable list coloring conjecture of Kostochka, Pelsmajer and West for all degrees and all orders.</p><p>Starting with one color class over capacity, the proof organizes possible moves by the classes that every path to a vacancy must visit. A weighted partial-cover inequality yields a matching in the resulting dominator forest, which bounds the size of a prefix in each regular tree. Counting accessible edges from both ends with distinct source and target weights makes moves from the prefix into the tail cost zero in the degree estimate, and a unified shortfall analysis together with a deepest-parent saving closes the proof. The manuscript also gives two obstructions to realizing the three-path configuration in an extremal coloring and includes self-contained proofs of Hall's marriage theorem and the Hajnal–Szemerédi theorem.</p>",
   "keywords": [
     "equitable list coloring",
     "equitable choosability",
     "graph coloring",
     "maximum degree",
     "dominator forests",
-    "05C15"
+    "05C15",
+    "05C70"
   ],
   "language": "eng"
 }

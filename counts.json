@@ -1,0 +1,15 @@
+{
+  "pair_tests": 37304,
+  "graphs": 1099,
+  "cliques": 12125,
+  "maximal_independent_sets": 3725,
+  "case_I": 46806,
+  "case_II": 961128,
+  "theta_over_m_and_b_over_m": 15735,
+  "negative_theta": 629208,
+  "example": {
+    "lower": 378279,
+    "degree_only": 116899,
+    "paths": 116188
+  }
+}
