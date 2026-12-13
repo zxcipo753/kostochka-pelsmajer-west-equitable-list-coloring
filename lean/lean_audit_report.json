@@ -1,0 +1,303 @@
+{
+  "archive_sha256": "0cecac50f06518d6f1eb8e7624dfa6b6220f629c2f6af6ae6b1dd280db6da76f",
+  "axioms": {
+    "KPW2003.Audit.spec_gate_dominator_forest_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KPW2003.Audit.spec_gate_hajnal_szemeredi_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KPW2003.Audit.spec_gate_hall_marriage_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KPW2003.Audit.spec_gate_kpw_equitable_list_coloring": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KPW2003.Audit.spec_gate_prefix_tail_decomposition_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KPW2003.Audit.spec_gate_small_capacities_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KPW2003.Audit.verified_bundle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KPW2003.dominator_forest_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KPW2003.hajnal_szemeredi_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KPW2003.hall_marriage_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KPW2003.kpw_equitable_list_coloring": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KPW2003.prefix_tail_decomposition_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "KPW2003.small_capacities_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "build": {
+    "exit_code": 0,
+    "seconds": 8.44,
+    "warnings": 0
+  },
+  "elapsed_seconds": 162.17,
+  "explicit_audit_targets": [
+    "KPW2003.Audit.spec_gate_dominator_forest_theorem",
+    "KPW2003.Audit.spec_gate_hajnal_szemeredi_theorem",
+    "KPW2003.Audit.spec_gate_hall_marriage_theorem",
+    "KPW2003.Audit.spec_gate_kpw_equitable_list_coloring",
+    "KPW2003.Audit.spec_gate_prefix_tail_decomposition_theorem",
+    "KPW2003.Audit.spec_gate_small_capacities_theorem",
+    "KPW2003.Audit.verified_bundle",
+    "KPW2003.dominator_forest_theorem",
+    "KPW2003.hajnal_szemeredi_theorem",
+    "KPW2003.hall_marriage_theorem",
+    "KPW2003.kpw_equitable_list_coloring",
+    "KPW2003.prefix_tail_decomposition_theorem",
+    "KPW2003.small_capacities_theorem"
+  ],
+  "export": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bytes": 69562664,
+    "decl_counts": {
+      "axiom": 3,
+      "ctors": 568,
+      "def": 3573,
+      "opaque": 3,
+      "quot": 4,
+      "recs": 497,
+      "thm": 8291,
+      "types": 495
+    },
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "lines": 1326636,
+    "seconds": 17.09,
+    "sha256": "a6dd1abc0ede8b05d5ec0e0868f1fe7aeabe4e04d37d1a4ebd2044871fc67dcd",
+    "targets": [
+      "KPW2003.Audit.spec_gate_dominator_forest_theorem",
+      "KPW2003.Audit.spec_gate_hajnal_szemeredi_theorem",
+      "KPW2003.Audit.spec_gate_hall_marriage_theorem",
+      "KPW2003.Audit.spec_gate_kpw_equitable_list_coloring",
+      "KPW2003.Audit.spec_gate_prefix_tail_decomposition_theorem",
+      "KPW2003.Audit.spec_gate_small_capacities_theorem",
+      "KPW2003.Audit.verified_bundle",
+      "KPW2003.dominator_forest_theorem",
+      "KPW2003.hajnal_szemeredi_theorem",
+      "KPW2003.hall_marriage_theorem",
+      "KPW2003.kpw_equitable_list_coloring",
+      "KPW2003.prefix_tail_decomposition_theorem",
+      "KPW2003.small_capacities_theorem"
+    ],
+    "total_exported_decls": 13434
+  },
+  "file_count": 43,
+  "forbidden_constructs": 0,
+  "leanchecker-paranoid_from_export": {
+    "exit_code": 0,
+    "output": "Lean default kernel accepts the solution",
+    "seconds": 28.6
+  },
+  "leanchecker_from_export": {
+    "exit_code": 0,
+    "output": "Lean default kernel accepts the solution",
+    "seconds": 17.47
+  },
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "nanoda_bin": {
+    "declarations": 13434,
+    "errors": 0,
+    "exit_code": 0,
+    "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 13434 declarations with no errors",
+    "seconds": 3.58,
+    "threads": 6
+  },
+  "native_gates": [
+    "kpw_equitable_list_coloring",
+    "hajnal_szemeredi_theorem",
+    "hall_marriage_theorem",
+    "small_capacities_theorem",
+    "dominator_forest_theorem",
+    "prefix_tail_decomposition_theorem"
+  ],
+  "per_file_lines": {
+    "KPW2003.lean": 5,
+    "KPW2003/Audit.lean": 115,
+    "KPW2003/AuxTheorems.lean": 109,
+    "KPW2003/Branches.lean": 200,
+    "KPW2003/Budgets.lean": 174,
+    "KPW2003/Capacity.lean": 54,
+    "KPW2003/CaseOne.lean": 131,
+    "KPW2003/Census.lean": 159,
+    "KPW2003/Components.lean": 193,
+    "KPW2003/Controlled.lean": 160,
+    "KPW2003/Counting.lean": 174,
+    "KPW2003/Deletion.lean": 103,
+    "KPW2003/Discharging.lean": 135,
+    "KPW2003/Dominator.lean": 173,
+    "KPW2003/Exchange.lean": 124,
+    "KPW2003/Extremal.lean": 192,
+    "KPW2003/FinalAlgebra.lean": 75,
+    "KPW2003/ForestMatching.lean": 116,
+    "KPW2003/Frame.lean": 185,
+    "KPW2003/GlobalClosure.lean": 164,
+    "KPW2003/Heavy.lean": 189,
+    "KPW2003/LocalTree.lean": 212,
+    "KPW2003/Main.lean": 32,
+    "KPW2003/MatchingBound.lean": 142,
+    "KPW2003/Moves.lean": 172,
+    "KPW2003/Nontrivial.lean": 161,
+    "KPW2003/Offers.lean": 179,
+    "KPW2003/Packing.lean": 246,
+    "KPW2003/Paths.lean": 82,
+    "KPW2003/Payers.lean": 237,
+    "KPW2003/PrefixTail.lean": 147,
+    "KPW2003/Reduction.lean": 277,
+    "KPW2003/Reverse.lean": 159,
+    "KPW2003/Rooted.lean": 92,
+    "KPW2003/Routes.lean": 194,
+    "KPW2003/Selection.lean": 153,
+    "KPW2003/Small.lean": 171,
+    "KPW2003/SpecGates.lean": 78,
+    "KPW2003/TerminalCount.lean": 174,
+    "KPW2003/Transfer.lean": 151,
+    "KPW2003/TreeCounts.lean": 222,
+    "KPW2003/TreePrices.lean": 155,
+    "KPW2003/Weights.lean": 198
+  },
+  "reachable": [
+    "KPW2003",
+    "KPW2003.Audit",
+    "KPW2003.AuxTheorems",
+    "KPW2003.Branches",
+    "KPW2003.Budgets",
+    "KPW2003.Capacity",
+    "KPW2003.CaseOne",
+    "KPW2003.Census",
+    "KPW2003.Components",
+    "KPW2003.Controlled",
+    "KPW2003.Counting",
+    "KPW2003.Deletion",
+    "KPW2003.Discharging",
+    "KPW2003.Dominator",
+    "KPW2003.Exchange",
+    "KPW2003.Extremal",
+    "KPW2003.FinalAlgebra",
+    "KPW2003.ForestMatching",
+    "KPW2003.Frame",
+    "KPW2003.GlobalClosure",
+    "KPW2003.Heavy",
+    "KPW2003.LocalTree",
+    "KPW2003.Main",
+    "KPW2003.MatchingBound",
+    "KPW2003.Moves",
+    "KPW2003.Nontrivial",
+    "KPW2003.Offers",
+    "KPW2003.Packing",
+    "KPW2003.Paths",
+    "KPW2003.Payers",
+    "KPW2003.PrefixTail",
+    "KPW2003.Reduction",
+    "KPW2003.Reverse",
+    "KPW2003.Rooted",
+    "KPW2003.Routes",
+    "KPW2003.Selection",
+    "KPW2003.Small",
+    "KPW2003.SpecGates",
+    "KPW2003.TerminalCount",
+    "KPW2003.Transfer",
+    "KPW2003.TreeCounts",
+    "KPW2003.TreePrices",
+    "KPW2003.Weights"
+  ],
+  "source_sha256": {
+    "KPW2003.lean": "84446af1c20d510a493a610264b7fe97921d4a2ee2ebd813360724f70c29f8a7",
+    "KPW2003/Audit.lean": "1019fbabd9bd8c9089b37e9bc30e489c7fa0f09a6c71e57aba3c4dcd81025521",
+    "KPW2003/AuxTheorems.lean": "b8a5c00862e0bdf7a01e334c957a1a37a3772fda5291c6c8521d698034ba681c",
+    "KPW2003/Branches.lean": "a8925ea9e127f37c50fb5d1020ec3d4ef67c4cfa0b47a06229d814fdab288df6",
+    "KPW2003/Budgets.lean": "df079c436e084ceae48ea32e91d469583afb1778461da43a4f63119e72c82c0e",
+    "KPW2003/Capacity.lean": "36bf379eb7a0d87063ed828426c209f72487eb03212d9516f97112cc8ae9338b",
+    "KPW2003/CaseOne.lean": "0b289a6d74d6f3ae30721c06fa95d20a8811cecb952db08e71b3a59ffdcae8bb",
+    "KPW2003/Census.lean": "41d55554b133b84e616174d77a1fa0bed247485b49bfcd88548275ee11336b6f",
+    "KPW2003/Components.lean": "b5c6768230fd2d3c13a778c46b7e5c9e24b2f1d30b50bbbfcfd49e595a5f7985",
+    "KPW2003/Controlled.lean": "088016bf0c86cfc0e979d514c28a0c8cccf7ad21656574246769b398a5cf6962",
+    "KPW2003/Counting.lean": "2b9e81e8b63ac1b7be4d8910486a76020fc9601d22079b847565bd8cafe9dc2a",
+    "KPW2003/Deletion.lean": "d89945293dbb581337cc59da8b6b7c7558d754b966f08a1512250b5fb6f8d42b",
+    "KPW2003/Discharging.lean": "fab761f93a6909725fa7339cd1d52286e43dd6c0ea27571ed58187e47e49c448",
+    "KPW2003/Dominator.lean": "084c9d96c7c02f4c01512130ca43005968d7a74033585cb192a74fbe60c25a45",
+    "KPW2003/Exchange.lean": "da0428644f7be116217baed60f280ebf69cea9cb294f83d0919bcfaf99864fca",
+    "KPW2003/Extremal.lean": "e72035761095825e853347a89bcc9d275780f2c39651a0d96fef8e5ca07eada5",
+    "KPW2003/FinalAlgebra.lean": "77937b854942932adbffb8b7cf90326d1f2686b27ad45bbe25d824beae1f684e",
+    "KPW2003/ForestMatching.lean": "d9aa9484c16df152616473a5460280aea115a91f06ab89873931d85f11aa867f",
+    "KPW2003/Frame.lean": "4af78db7d67bfa5a7c0f0c340e31d655e3dcfe25c27f8dd0206ece63017fc945",
+    "KPW2003/GlobalClosure.lean": "f205767beb71cf36f83ede2cb5e3ed1afc09e9b17f9a1f10ff6d5feaf262a5ea",
+    "KPW2003/Heavy.lean": "60b54f98e2de6777bd6c105089dd90ce7ad13161891d21ce64dd55049ad1f4d3",
+    "KPW2003/LocalTree.lean": "2e4c3efb0a44d04a297882c2973cdc9f0b8e3f38f4984ee1cbd86af2d82c8eb8",
+    "KPW2003/Main.lean": "ace9184c7293cb79bd2b588304a10665c793cd30760a25ce2f8d23289df7a828",
+    "KPW2003/MatchingBound.lean": "df6a5cce9d26bda08d44f7d033b9ec3b3d20d14b101635075cdd65642249ecb6",
+    "KPW2003/Moves.lean": "42b74d6437e0692ceb38586e56225b11e63a266eacd10b3b4703d062a39c164b",
+    "KPW2003/Nontrivial.lean": "dcacdbcb233aff2455ee2399635f50d80c99cc0306833c36e235c63463310270",
+    "KPW2003/Offers.lean": "1fdf671b1ad7c403c7ce563b75ee1d538e87bdc8ef91f86bf6315245f9e7e1fb",
+    "KPW2003/Packing.lean": "6a17f798c53c6fe4e6cc578842768d536ea97d646d9c24376647da00f6349f0b",
+    "KPW2003/Paths.lean": "dd66e984191e0bb61f168dab2dcdbf26cfba23d82b767041942a83be4a101f7d",
+    "KPW2003/Payers.lean": "71b6c8643ac518459febf3df8ea01c9e799a827cc9a5eae0ec8569e2f5cddcdb",
+    "KPW2003/PrefixTail.lean": "0aab7bfefac8ea00ce304f694d6dc3a1632c8f71b7bfdeccff1e63fa6d851b2b",
+    "KPW2003/Reduction.lean": "9ac55d1d1548673732677021ecb3dba2040c8eb26a51663a892d776e56802764",
+    "KPW2003/Reverse.lean": "38a00ebf88f07262bd2df41df8959a68ed47f83642320873b228e1d0b7c214cc",
+    "KPW2003/Rooted.lean": "58ab3b0b051bbabe5181ec38f5062cb3e49617e4ac1fdd98cbc78ed73e6e6175",
+    "KPW2003/Routes.lean": "96f97a08317a7a2556d444422acecdef2a151ca9b2ec1537568512528f0ce396",
+    "KPW2003/Selection.lean": "e126e6fb40a67639f8a6705d259f6bd0a6b223ca541499d7add17159bfd58241",
+    "KPW2003/Small.lean": "1c92d3b753d0a61d1df1a741db9279c5f04830f809e532f912fe91f28030083f",
+    "KPW2003/SpecGates.lean": "be878e9c1ddc60f8c384b70fe302679e267290fab5dbe6321555e8bc6d6a6d4e",
+    "KPW2003/TerminalCount.lean": "311ac297d098d6499a43955cec648062013e1aeb5723c119dd7105c51694f279",
+    "KPW2003/Transfer.lean": "c86e650701fc06a2057947fd5b515bcf22d131ddd4802e888305df114d2b9157",
+    "KPW2003/TreeCounts.lean": "7bb4c51a8d0a90b9c2ccceb209a7b1e170620ac2426e37b7812e37031d64a960",
+    "KPW2003/TreePrices.lean": "cd6821415037fac67952e115770d91b11111c019a0ef3ab2e498470b3c6db566",
+    "KPW2003/Weights.lean": "40b8fd3446da0d1d5a4eae5933d2b84500adaf59836883ccfdd7c954671d1396"
+  },
+  "static_targets": 13,
+  "total_lines": 6564
+}
